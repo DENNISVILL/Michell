@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- ─────────────────────────────────────────────────────────────────
+       index.html — Todo el contenido de la página está aquí.
+       Usa Ctrl+F para buscar cualquier texto y editarlo directamente.
+    ───────────────────────────────────────────────────────────────── -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+    <title>Michell Spa | Inicio</title>
+    <link rel="icon" type="image/jpeg" href="img/logos/logo.jpeg">
+    <meta name="description" content="Centro de estética, dermocosmiatría y academia. Especialistas en limpieza facial, tratamientos corporales y formación profesional en cosmetología.">
+    <meta name="keywords" content="spa, dermocosmiatra, academia, cosmetologia, estética, cuidado de la piel">
+    <meta name="author" content="Michell Calderon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Outfit:wght@300;400;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ─── PWA / MOBILE ──────────────────────────────────────────────── -->
+    <meta name="theme-color" content="#80CBC4">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Michell Spa & Academia">
+    <link rel="apple-touch-icon" href="img/logos/logo.jpeg">
+    <!-- <link rel="manifest" href="manifest.json"> -->
+    <!-- ─────────────────────────────────────────────────────────────── -->
+    <!-- ANTI-FLICKER: Salto directo desde tarjeta animada -->
+    <script>
+        if (window.location.hash === '#landing-screen') {
+            document.documentElement.classList.add('direct-landing');
+        }
+    </script>
+    <style>
+        html.direct-landing #card-screen { display: none !important; }
+        html.direct-landing #landing-screen { opacity: 1 !important; pointer-events: all !important; transform: translateY(0) !important; }
+        html.direct-landing body { overflow: auto !important; }
+    </style>
+
+</head>
+<body>
+
+    <main id="landing-screen">
+
+        <div class="sl-particles" id="sl-particles"></div>
+
+                <a href="index.html" id="btn-floating-card" class="btn-floating-card" aria-label="Volver a la tarjeta" title="Ver Tarjeta Digital">
+            <i class="far fa-address-card"></i>
+            <span>Tarjeta</span>
+        </a>
+
+        <!-- ─── MENÚ DE NAVEGACIÓN ─────────────────────────────────────── -->
+        <nav class="sl-navbar" id="sl-navbar">
+            <div class="sl-nav-logo">
+                <img src="img/logos/logo.jpeg" alt="Michell Spa Logo" class="sl-logo-img" data-cms-img="logo" >
+                <span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--sl-purple);">Michell Spa</span>
+            </div>
+            <ul class="sl-nav-links" id="nav-links">
+                <li><a href="inicio.html">Inicio</a></li>
+                <li><a href="spa.html">Spa</a></li>
+                <li><a href="academia.html">Academia</a></li>
+                <li><a href="https://wa.me/593939345283?text=Hola!%20Deseo%20m%C3%A1s%20informaci%C3%B3n." target="_blank" class="sl-nav-cta">
+                    Contactar
+                </a></li>
+            </ul>
+            <div class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></div>
+        </nav>
+
+        <!-- ─── HERO ───────────────────────────────────────────────────── -->
+        <header class="sl-hero" id="hero">
+            <div class="sl-hero-bg-overlay"></div>
+            <div class="sl-container sl-hero-container">
+                <div class="sl-hero-content">
+
+                    <div class="sl-system-notification">
+                        <div class="sl-sys-icon"><i class="fas fa-sparkles"></i></div>
+                        <div class="sl-sys-text">
+                            <span class="sl-sys-title">MICHELL CALDERON</span>
+                            <span class="sl-sys-desc">Cosmiatra y Dermocosmiatra Profesional</span>
+                        </div>
+                    </div>
+
+                    <h1 class="sl-hero-title" style="font-family: 'Cormorant Garamond', serif; text-transform: none; font-style: italic;">
+                        Michell <span class="sl-glow-text">Spa & Academia</span>
+                    </h1>
+
+                    <p class="sl-hero-desc" data-cms-text="hero_desc">
+                        Transformando la belleza con ciencia, experiencia y resultados. Tu piel en manos expertas, tu futuro en las mejores manos.
+                    </p>
+
+                    <div class="sl-hero-actions">
+                        <a href="https://wa.me/593939345283?text=Hola!%20Quiero%20agendar%20una%20cita." target="_blank" class="sl-btn-primary clip-btn">
+                            <span>Agendar Cita</span>
+                        </a>
+                        <a href="#academia" class="sl-btn-secondary clip-btn">
+                            <span>Ver Academia</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sl-hero-visual">
+                    <div class="sl-team-visual">
+                        <div class="sl-team-glow"></div>
+                        <img src="img/spa/resultados/img_p2_3.jpeg" alt="Tratamiento Facial Michell Spa" class="sl-team-img" style="border-radius: 50% 50% 0 0; box-shadow: 0 20px 40px rgba(0,0,0,0.1); object-position: center top;">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ─── SECCIÓN: SOBRE MÍ ──────────────────── -->
+        <section id="experiencia" class="sl-section" style="background: rgba(255, 105, 180, 0.03);">
+            <div class="sl-container">
+                <div class="sl-section-header">
+                    <div class="sl-system-tag">MI PERFIL</div>
+                    <h2>Sobre <span class="sl-glow-text">Mí</span></h2>
+                </div>
+                <div class="glass-panel" style="padding: 30px; border-radius: 15px; max-width: 800px; margin: 0 auto;">
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 15px; display: flex; gap: 10px;">
+                            <i class="fas fa-star" style="color: var(--sl-gold); margin-top: 5px;"></i>
+                            <p style="color: var(--sl-text); margin: 0;">Más de <strong>6 años de experiencia</strong> en el área de la cosmiatría, dermocosmiatría y bienestar integral.</p>
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; gap: 10px;">
+                            <i class="fas fa-star" style="color: var(--sl-gold); margin-top: 5px;"></i>
+                            <p style="color: var(--sl-text); margin: 0;"><strong>Especialista</strong> en tratamientos faciales y corporales, terapias estéticas avanzadas y cuidado profesional de la piel.</p>
+                        </li>
+                        <li style="display: flex; gap: 10px;">
+                            <i class="fas fa-star" style="color: var(--sl-gold); margin-top: 5px;"></i>
+                            <p style="color: var(--sl-text); margin: 0;">Formación y capacitación en <strong>cosmetología, cosmiatría, dermocosmiatría y estética integral</strong>.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── SECCIÓN 01: FACIALES ──────────────────── -->
+        <section id="faciales" class="sl-section">
+            <div class="sl-container">
+                <div class="sl-section-header">
+                    <div class="sl-system-tag">DERMOCOSMIATRÍA</div>
+                    <h2>Tratamientos<br><span class="sl-glow-text">Faciales Profesionales</span></h2>
+                    <p>Procedimientos no invasivos diseñados para tratar acné, manchas, envejecimiento y devolverle la luminosidad a tu rostro.</p>
+                </div>
+
+                <div class="sl-services-grid">
+                    <!-- LIMPIEZA PROFUNDA -->
+                    <div class="sl-service-card glass-panel clip-corner">
+                        <div class="sl-service-header">
+                            <div class="sl-service-icon-audit"><i class="fas fa-hand-sparkles"></i></div>
+                            <div class="sl-service-badge">Paso 1</div>
+                        </div>
+                        <h3>Limpieza Facial Profunda</h3>
+                        <p style="font-size:13px; color:var(--sl-text-dim); margin-bottom: 20px;">El tratamiento esencial para liberar los poros y preparar la piel.</p>
+                        
+                        <ul class="sl-service-skills">
+                            <li><i class="fas fa-check"></i> Higienización y exfoliación</li>
+                            <li><i class="fas fa-check"></i> Extracción de puntos negros (comedones)</li>
+                            <li><i class="fas fa-check"></i> Alta frecuencia (Bactericida)</li>
+                            <li><i class="fas fa-check"></i> Mascarilla hidroplástica calmante</li>
+                        </ul>
+                    </div>
+
+                    <!-- DERMAPEN / MICRONEEDLING -->
+                    <div class="sl-service-card glass-panel clip-corner">
+                        <div class="sl-service-header">
+                            <div class="sl-service-icon-audit"><i class="fas fa-magic"></i></div>
+                            <div class="sl-service-badge">Avanzado</div>
+                        </div>
+                        <h3>Dermapen (Microneedling)</h3>
+                        <p style="font-size:13px; color:var(--sl-text-dim); margin-bottom: 20px;">Estimulación de colágeno para cicatrices, poros abiertos y manchas.</p>
+                        
+                        <ul class="sl-service-skills">
+                            <li><i class="fas fa-check"></i> Uso de microagujas estériles</li>
+                            <li><i class="fas fa-check"></i> Aplicación de Vitaminas y Ácido Hialurónico</li>
+                            <li><i class="fas fa-check"></i> Terapia LED regeneradora</li>
+                        </ul>
+                    </div>
+
+                    <!-- PEELING -->
+                    <div class="sl-service-card glass-panel clip-corner">
+                        <div class="sl-service-header">
+                            <div class="sl-service-icon-audit"><i class="fas fa-sun"></i></div>
+                        </div>
+                        <h3>Peeling Químico</h3>
+                        <p style="font-size:13px; color:var(--sl-text-dim); margin-bottom: 20px;">Renovación celular intensiva para tratar manchas (melasma) y acné activo.</p>
+                        
+                        <ul class="sl-service-skills">
+                            <li><i class="fas fa-check"></i> Evaluación de fototipo cutáneo</li>
+                            <li><i class="fas fa-check"></i> Ácidos específicos (Glicólico, Salicílico)</li>
+                            <li><i class="fas fa-check"></i> Efecto "Piel de porcelana" progresivo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── SECCIÓN 02: CORPORALES Y RELAJACIÓN ───────────────────────────── -->
+        <section id="corporales" class="sl-section" style="background: rgba(0, 150, 136, 0.03);">
+            <div class="sl-container">
+                <div class="sl-section-header">
+                    <div class="sl-system-tag">DESCONEXIÓN TOTAL</div>
+                    <h2>Tratamientos<br><span class="sl-glow-text">Corporales y Spa</span></h2>
+                </div>
+
+                <div class="sl-about-grid">
+                    <div class="sl-skill-card glass-panel clip-corner">
+                        <div class="sl-skill-icon"><i class="fas fa-spa"></i></div>
+                        <div class="sl-skill-info">
+                            <div class="sl-skill-name">Masaje Relajante Descontracturante</div>
+                            <div class="sl-skill-bar"><div class="sl-skill-fill" style="width:100%"></div></div>
+                            <p>Terapia manual de cuerpo completo con aceites esenciales para aliviar el estrés, la tensión muscular en cuello/espalda y mejorar el descanso.</p>
+                        </div>
+                    </div>
+                    <div class="sl-skill-card glass-panel clip-corner">
+                        <div class="sl-skill-icon"><i class="fas fa-tint"></i></div>
+                        <div class="sl-skill-info">
+                            <div class="sl-skill-name">Drenaje Linfático</div>
+                            <div class="sl-skill-bar"><div class="sl-skill-fill" style="width:100%"></div></div>
+                            <p>Masaje suave y repetitivo que ayuda a eliminar toxinas y retención de líquidos. Ideal para piernas cansadas o post-operatorios estéticos.</p>
+                        </div>
+                    </div>
+                    <div class="sl-skill-card glass-panel clip-corner">
+                        <div class="sl-skill-icon"><i class="fas fa-compress-arrows-alt"></i></div>
+                        <div class="sl-skill-info">
+                            <div class="sl-skill-name">Reducción y Moldeo</div>
+                            <div class="sl-skill-bar"><div class="sl-skill-fill" style="width:100%"></div></div>
+                            <p>Combinación de maderoterapia, cavitación y radiofrecuencia para reducir medidas y combatir la celulitis de manera focalizada.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        
+
+        
+
+        <!-- ─── SECCIÓN: ACADEMIA ────────────────────────── -->
+        <section id="academia" class="sl-section">
+            <div class="sl-container">
+                <div class="sl-section-header">
+                    <div class="sl-system-tag">FORMACIÓN PROFESIONAL</div>
+                    <h2>Academia <span class="sl-glow-text">Michell</span></h2>
+                    <p style="font-size: 18px;">Haz de tu pasión por la estética una carrera profesional. ✨</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; max-width: 1000px; margin: 0 auto;">
+                    <div style="border-radius: 15px; overflow: hidden; box-shadow: 0 15px 30px rgba(0,0,0,0.1);">
+                        <img src="img/Academia 1.jpeg" alt="Academia de Cosmetología" style="width: 100%; height: auto; display: block; object-fit: cover;">
+                    </div>
+                    <div>
+                        <p style="color: var(--sl-text-dim); margin-bottom: 25px; font-size: 16px;">En <strong>Michell Spa & Academia</strong> te formamos en Cosmetología y Cosmiatría con enfoque universitario, para que aprendas técnicas avanzadas y te prepares para el mundo de la belleza con conocimiento, ética e innovación.</p>
+                        
+                        <ul class="sl-service-skills" style="margin-bottom: 30px;">
+                            <li><i class="fas fa-book" style="color: var(--sl-purple);"></i> <strong>Duración:</strong> 1 año</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--sl-purple);"></i> Inscripciones abiertas</li>
+                            <li><i class="fas fa-graduation-cap" style="color: var(--sl-purple);"></i> Matrículas totalmente gratuitas</li>
+                        </ul>
+                        
+                        <a href="https://wa.me/593939345283?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20la%20Academia." target="_blank" class="sl-btn-primary clip-btn">
+                            <i class="fab fa-whatsapp"></i><span>Pedir Información</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── SECCIÓN 05: PREGUNTAS FRECUENTES ────────────────────────── -->
+        <section id="sec-faq" class="sl-section">
+            <div class="sl-container">
+                <div class="sl-section-header">
+                    <div class="sl-system-tag">RESOLVEMOS TUS DUDAS</div>
+                    <h2>Preguntas <span class="sl-glow-text">Frecuentes</span></h2>
+                </div>
+                
+                <div class="sl-faq-grid" style="display: grid; gap: 15px; max-width: 800px; margin: 0 auto;">
+                    <div class="sl-faq-item glass-panel">
+                        <div class="sl-faq-header" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 15px;">
+                            <h4 style="margin: 0; font-size: 16px;"><i class="fas fa-spa" style="color: var(--sl-purple); margin-right: 8px;"></i> ¿Qué beneficios tiene la limpieza facial profunda?</h4>
+                            <i class="fas fa-chevron-down" style="color: var(--sl-purple);"></i>
+                        </div>
+                        <div class="faq-body" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                            <p style="padding: 0 15px 15px 15px; color: var(--sl-text-dim); margin: 0;">Elimina toxinas, previene el acné, retrasa el envejecimiento y aporta luminosidad inmediata a tu rostro. Utilizamos productos dermatológicos de alta calidad adaptados a tu tipo de piel.</p>
+                        </div>
+                    </div>
+                    <div class="sl-faq-item glass-panel">
+                        <div class="sl-faq-header" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 15px;">
+                            <h4 style="margin: 0; font-size: 16px;"><i class="fas fa-calendar-check" style="color: var(--sl-purple); margin-right: 8px;"></i> ¿Con qué anticipación debo agendar mi cita en el Spa?</h4>
+                            <i class="fas fa-chevron-down" style="color: var(--sl-purple);"></i>
+                        </div>
+                        <div class="faq-body" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                            <p style="padding: 0 15px 15px 15px; color: var(--sl-text-dim); margin: 0;">Recomendamos agendar con al menos 24 horas de anticipación. De esta manera, aseguramos disponibilidad y preparamos todo lo necesario para brindarte una atención exclusiva.</p>
+                        </div>
+                    </div>
+                    <div class="sl-faq-item glass-panel">
+                        <div class="sl-faq-header" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 15px;">
+                            <h4 style="margin: 0; font-size: 16px;"><i class="fas fa-user-graduate" style="color: var(--sl-purple); margin-right: 8px;"></i> ¿Cuáles son los requisitos para inscribirme en la academia?</h4>
+                            <i class="fas fa-chevron-down" style="color: var(--sl-purple);"></i>
+                        </div>
+                        <div class="faq-body" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                            <p style="padding: 0 15px 15px 15px; color: var(--sl-text-dim); margin: 0;">No necesitas conocimientos previos, solo tus ganas de aprender y pasión por la estética. Las matrículas son totalmente gratuitas y empezamos desde cero.</p>
+                        </div>
+                    </div>
+                    <div class="sl-faq-item glass-panel">
+                        <div class="sl-faq-header" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 15px;">
+                            <h4 style="margin: 0; font-size: 16px;"><i class="fas fa-certificate" style="color: var(--sl-purple); margin-right: 8px;"></i> ¿Recibiré un certificado al finalizar el curso?</h4>
+                            <i class="fas fa-chevron-down" style="color: var(--sl-purple);"></i>
+                        </div>
+                        <div class="faq-body" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                            <p style="padding: 0 15px 15px 15px; color: var(--sl-text-dim); margin: 0;">Sí, al finalizar tu año de formación obtendrás un certificado que avala tus conocimientos y te permite ejercer como Cosmetóloga y Cosmiatra profesional en el mercado laboral.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── SECCIÓN 06: UBICACIÓN Y ESPACIO ────────────────────────── -->
+        <section id="sec-ubicacion" class="sl-section" style="padding-bottom: 0;">
+            <div class="sl-container" style="position: relative; max-width: 1000px;">
+                <div class="glass-panel loc-panel" style="position: absolute; top: 50%; left: 5%; transform: translateY(-50%); z-index: 10; padding: 25px; max-width: 350px; border-left: 4px solid var(--sl-gold); box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+                    <h3 style="font-size: 28px; margin-bottom: 15px;">Nuestra <span class="sl-glow-text">Ubicación</span></h3>
+                    <p style="color: var(--sl-text-dim); margin-bottom: 20px;">Visítanos en nuestras instalaciones. Estaremos felices de atenderte y ayudarte a brillar.</p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 25px;">
+                        <li style="margin-bottom: 15px;"><i class="fas fa-map-marker-alt" style="color: var(--sl-purple); width: 25px;"></i> Cesar León Hidalgo y Agustín Dávalos esquina, Riobamba</li>
+                        <li><i class="fas fa-clock" style="color: var(--sl-purple); width: 25px;"></i> Atención previa cita</li>
+                    </ul>
+                    <a href="https://wa.me/593939345283" target="_blank" class="sl-btn-primary clip-btn" style="width: 100%; justify-content: center; padding: 12px;">
+                        <i class="fab fa-whatsapp"></i><span>Cómo llegar</span>
+                    </a>
+                </div>
+                
+                <!-- Mapa Genérico oscuro -->
+                <div style="width: 100%; height: 500px; border-radius: 8px; overflow: hidden; opacity: 0.85;">
+                    <iframe src="https://maps.google.com/maps?q=-1.6621570,-78.6639674&z=17&output=embed" width="100%" height="100%" style="border:0; filter: grayscale(100%) invert(90%) hue-rotate(180deg);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+            
+            <style>
+                @media (max-width: 768px) {
+                    .loc-panel { position: relative !important; top: 0 !important; left: 0 !important; transform: none !important; width: 100% !important; max-width: 100% !important; margin-bottom: 20px; }
+                }
+            </style>
+        </section>
+
+
+        <!-- ─── SECCIÓN 05: LLAMADA A LA ACCIÓN ────────────────────────── -->
+        <section class="sl-section">
+            <div class="sl-container">
+                <div class="sl-cta-box glass-panel">
+                    <div class="sl-system-tag">ES HORA DE CUIDARTE</div>
+                    <h2>Cada piel es un mundo,<br><span class="sl-glow-text">te ayudamos a entenderla</span></h2>
+                    <p>Atención previa cita. Garantizamos total privacidad, un ambiente climatizado e impecable esterilización de nuestros equipos.</p>
+                    <div class="sl-cta-actions">
+                        <a href="https://wa.me/593XXXXXXXXX?text=Hola!%20Quiero%20agendar%20una%20cita%20por%20favor." target="_blank" class="sl-btn-primary clip-btn sl-btn-lg">
+                            <i class="fab fa-whatsapp"></i><span>Agendar Cita por WhatsApp</span>
+                        </a>
+                        <a href="catalogo.html" class="sl-btn-secondary clip-btn sl-btn-lg">
+                            <i class="fas fa-book-open"></i><span>Ver Catálogo</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── FOOTER ──────────────────────────────────────────────────── -->
+        
+<footer class="sl-footer">
+            <div class="sl-container">
+                <div class="sl-footer-grid">
+                    <div class="sl-footer-brand">
+                        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px;">Michell Spa & Academia</h3>
+                        <p>Tu piel en manos expertas, tu futuro en las mejores manos. Formación profesional y tratamientos estéticos de alta calidad.</p>
+                        <div class="sl-footer-socials">
+                            <a href="https://wa.me/593939345283" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://www.facebook.com/profile.php?id=100064189206642&locale=es_LA" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/michell.spaacademia/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@michellspaacademy?lang=es-419" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                    <div class="sl-footer-contact">
+                        <h4>Ubicación y Contacto</h4>
+                        <ul>
+                            <li><i class="fab fa-whatsapp"></i> 0939345283</li>
+                            <li><i class="fas fa-clock"></i> Atención previa cita</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Cesar León Hidalgo y Agustín Dávalos esquina, Riobamba</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="sl-footer-bottom">
+                    <p>&copy; 2026 Michell Spa & Academia. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="../nexus-cms.js"></script>
+
+
+    <!-- NEXUS FORM CONFIG: SpaDermocosmiatra -->
+    <script>
+    window.NEXUS_FORM_CONFIG = {
+    "titulo": "Agenda tu Sesión de Spa",
+    "subtitulo": "Prepara tu experiencia de relajación.",
+    "boton": "Agendar Sesión",
+    "preguntas": [
+        {
+            "label": "Nombre completo",
+            "tipo": "text",
+            "emoji": "👤",
+            "required": true
+        },
+        {
+            "label": "Teléfono",
+            "tipo": "tel",
+            "emoji": "📞",
+            "required": true
+        },
+        {
+            "label": "Servicio de interés",
+            "tipo": "radio",
+            "emoji": "🌿",
+            "opciones": [
+                "Masajes",
+                "Facial",
+                "Depilación",
+                "Tratamiento corporal"
+            ]
+        },
+        {
+            "label": "¿Tienes piel sensible?",
+            "tipo": "radio",
+            "emoji": "🌸",
+            "opciones": [
+                "Sí",
+                "No"
+            ]
+        },
+        {
+            "label": "¿Primera visita?",
+            "tipo": "radio",
+            "emoji": "🆕",
+            "opciones": [
+                "Sí",
+                "No"
+            ]
+        },
+        {
+            "label": "Comentarios o preferencias",
+            "tipo": "textarea",
+            "emoji": "📝"
+        }
+    ],
+    "negocio": "SpaDermocosmiatra"
+};
+    window.NEXUS_FORM_CONFIG.whatsapp = "593000000000"; // Placeholder: NexusBuilder reemplazará esto
+    window.NEXUS_FORM_CONFIG.calendly = ""; // Placeholder: NexusBuilder reemplazará esto
+    window.NEXUS_FORM_CONFIG.webhook = ""; // Placeholder: Make.com webhook del cliente
+    </script>
+    <script src="../formulario.js"></script>
+</body>
+</html>

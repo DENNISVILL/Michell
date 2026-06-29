@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michell Calderon | Tarjeta Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            overflow: hidden;
+            background: #0F171E;
+        }
+        
+        .background-glow { 
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; 
+            background: url('img/servicios/academia_practice.png') center/cover no-repeat; 
+        }
+        .background-glow::after { 
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(15, 94, 80, 0.75); 
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); 
+        }
+        
+        #card-screen {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            display: flex; justify-content: center; align-items: center; z-index: 100;
+        }
+        
+        .perspective-container { perspective: 1500px; width: 100%; display: flex; justify-content: center; align-items: center; }
+        
+        .business-card {
+            width: 340px; height: 550px; max-width: 92vw; position: relative;
+            transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            filter: drop-shadow(0 25px 50px rgba(0,0,0,0.8)) drop-shadow(0 0 30px rgba(201,168,76,0.2));
+        }
+        .business-card.flipped { transform: rotateY(180deg); }
+        .card-face { position: absolute; -webkit-backface-visibility: hidden; backface-visibility: hidden; width: 100%; height: 100%; display: flex; flex-direction: column; background: transparent; border: none; }
+        .card-front { z-index: 2; transition: opacity 0s 0.15s, visibility 0s 0.15s; }
+        .business-card.flipped .card-front { visibility: hidden; opacity: 0; pointer-events: none; }
+        .card-back { transform: rotateY(180deg); z-index: 1; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 0s 0.15s, visibility 0s 0.15s; }
+        .business-card.flipped .card-back { visibility: visible; opacity: 1; pointer-events: auto; }
+        
+        .fut-card-body {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 18px; overflow: hidden;
+            background: rgba(10, 20, 30, 0.5);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 3px solid transparent; background-clip: padding-box;
+            box-shadow: 0 0 0 2px rgba(201,168,76,0.6), 0 0 0 4px rgba(26,122,106,0.6), 0 0 0 6px rgba(201,168,76,0.3), inset 0 0 50px rgba(0,0,0,0.8);
+        }
+        .fut-card-body::before {
+            content: ''; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(201,168,76,0.4); border-radius: 12px; pointer-events: none; z-index: 1;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.7);
+        }
+        .fut-card-body::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(201,168,76,0.1) 0%, transparent 40%, transparent 60%, rgba(26,122,106,0.1) 100%);
+            pointer-events: none; z-index: 2; border-radius: 15px;
+        }
+        
+        @keyframes borderGlow { 0%, 100% { filter: drop-shadow(0 15px 30px rgba(0,0,0,0.9)) drop-shadow(0 0 15px rgba(201,168,76,0.2)); } 50% { filter: drop-shadow(0 15px 30px rgba(0,0,0,0.9)) drop-shadow(0 0 25px rgba(201,168,76,0.4)); } }
+        .business-card:not(.flipped) { animation: borderGlow 4s ease-in-out infinite; }
+        
+        .card-corner { position: absolute; width: 24px; height: 24px; z-index: 5; }
+        .card-corner::before, .card-corner::after { content: ''; position: absolute; background: #C9A84C; box-shadow: 0 0 5px rgba(201,168,76,0.6); }
+        .card-corner::before { width: 100%; height: 2px; border-radius: 2px; }
+        .card-corner::after  { width: 2px; height: 100%; border-radius: 2px; }
+        .card-corner.tl { top: 16px; left: 16px; }
+        .card-corner.tr { top: 16px; right: 16px; transform: scaleX(-1); }
+        .card-corner.bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+        .card-corner.br { bottom: 16px; right: 16px; transform: scale(-1,-1); }
+        
+        .fut-card-inner { position: relative; z-index: 3; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 15px 18px 0px 18px; }
+        .card-logo-container { display: flex; justify-content: center; align-items: center; height: 220px; width: 220px; margin-top: 15px; margin-bottom: 10px; overflow: hidden; background: transparent; border-radius: 0; }
+        .card-logo { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 10px rgba(255,255,255,0.7)); border-radius: 8px; }
+        
+        .fut-bottom-zone { position: absolute; bottom: 0; left: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0; z-index: 5; border-radius: 0 0 18px 18px; overflow: hidden; padding-top: 15px; background: linear-gradient(180deg, rgba(10,20,30,0) 0%, rgba(10,20,30,0.6) 30%, rgba(10,20,30,0.95) 100%); }
+        .fut-name-banner { width: 100%; background: rgba(0, 0, 0, 0.2); border-top: 1px solid rgba(201,168,76,0.4); border-bottom: 1px solid rgba(201,168,76,0.4); padding: 12px 0; text-align: center; margin-bottom: 15px; }
+        .fut-name-banner h2 { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #fff; letter-spacing: 2px; text-transform: uppercase; margin: 0; }
+        .fut-stats-group { width: 100%; text-align: center; padding: 0 10px 25px; }
+        .card-slogan { color: #C9A84C; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 8px; }
+        .card-subtitle { color: rgba(255,255,255,0.7); font-size: 11px; margin-bottom: 15px; font-family: 'Outfit', sans-serif; }
+        .fut-divider { width: 60px; height: 1px; background: rgba(201,168,76,0.5); margin: 0 auto 20px; box-shadow: 0 0 5px rgba(201,168,76,0.5); }
+        
+        .card-socials { display: flex; justify-content: center; gap: 12px; width: 100%; margin-bottom: 25px; }
+        .social-btn { width: 38px; height: 38px; border-radius: 50%; display: flex; justify-content: center; align-items: center; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 16px; text-decoration: none; transition: all 0.3s ease; }
+        .social-btn:hover { background: #C9A84C; border-color: #C9A84C; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(201,168,76,0.4); }
+        
+        .btn-flip { width: 85%; margin: 0 auto; padding: 12px; border-radius: 50px; background: linear-gradient(90deg, rgba(201,168,76,0.8), rgba(160,130,50,0.8)); border: 1px solid rgba(201,168,76,0.5); color: #fff; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.6); transition: all 0.3s ease; }
+        .btn-flip:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.4); background: linear-gradient(90deg, rgba(201,168,76,1), rgba(160,130,50,1)); }
+        
+        .bottom-rating-circle { position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #C9A84C, #A08232); border: 2px solid rgba(255,255,255,0.8); display: flex; justify-content: center; align-items: center; color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); z-index: 10; }
+        
+        .fut-form { position: relative; z-index: 3; width: 100%; height: 100%; padding: 40px 20px; display: flex; flex-direction: column; justify-content: center; }
+        .fut-form h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #C9A84C; text-align: center; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 2px; }
+        .form-group { margin-bottom: 15px; position: relative; }
+        .form-group i { position: absolute; left: 15px; top: 12px; color: #C9A84C; font-size: 14px; }
+        .form-group input, .form-group textarea { width: 100%; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(201,168,76,0.3); border-radius: 8px; padding: 10px 10px 10px 40px; color: #fff; font-family: 'Outfit', sans-serif; font-size: 13px; transition: all 0.3s ease; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #C9A84C; background: rgba(0, 0, 0, 0.6); box-shadow: 0 0 10px rgba(201,168,76,0.2); }
+        .form-group textarea { height: 80px; resize: none; }
+        .btn-submit { width: 100%; padding: 12px; background: linear-gradient(90deg, rgba(201,168,76,0.8), rgba(160,130,50,0.8)); border: 1px solid #C9A84C; border-radius: 8px; color: #fff; font-family: 'Outfit', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 13px; display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; transition: all 0.3s ease; margin-top: 10px; }
+        .btn-submit:hover { background: linear-gradient(90deg, rgba(201,168,76,1), rgba(160,130,50,1)); box-shadow: 0 6px 20px rgba(201,168,76,0.4); transform: translateY(-2px); }
+        .btn-back { background: transparent; border: none; color: rgba(255,255,255,0.6); font-size: 12px; font-family: 'Outfit', sans-serif; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer; transition: color 0.3s ease; margin-top: 15px; width: 100%; }
+        .btn-back:hover { color: #C9A84C; }
+    </style>
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <section id="card-screen">
+        <div class="perspective-container">
+            <div class="business-card" id="my-card">
+                
+                <div class="card-face card-front">
+                    <div class="fut-card-body">
+                        <div class="card-corner tl"></div>
+                        <div class="card-corner tr"></div>
+                        <div class="card-corner bl"></div>
+                        <div class="card-corner br"></div>
+
+                        <div class="fut-card-inner">
+                            <div class="card-logo-container">
+                                <img src="img/logos/logo.jpeg" alt="Logo Michell Spa" class="card-logo">
+                            </div>
+
+                            <div class="fut-bottom-zone">
+                                <div class="fut-name-banner">
+                                    <h2>Michell Calderon</h2>
+                                </div>
+
+                                <div class="fut-stats-group">
+                                    <p class="card-slogan">Cosmiatra y Dermocosmiatra Profesional</p>
+                                    <p class="card-subtitle">Directora de Michell Spa & Academia</p>
+                                    <div class="fut-divider"></div>
+                                    <div class="card-socials">
+                                        <a href="https://wa.me/593939345283" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                                        <a href="https://www.facebook.com/profile.php?id=100064189206642" target="_blank" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                                        <a href="https://www.instagram.com/michell.spaacademia/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+                                        <a href="https://www.tiktok.com/@michellspaacademy" target="_blank" class="social-btn"><i class="fab fa-tiktok"></i></a>
+                                    </div>
+                                    <button class="btn-flip" id="btn-flip-info">
+                                        <span>Más Información</span>
+                                        <i class="fas fa-rotate-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bottom-rating-circle">MC</div>
+                </div>
+                
+                <div class="card-face card-back">
+                    <div class="fut-card-body" style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+                        <div class="card-corner tl"></div>
+                        <div class="card-corner tr"></div>
+                        <div class="card-corner bl"></div>
+                        <div class="card-corner br"></div>
+                        
+                        <img src="img/logos/logo.jpeg" alt="Logo Michell Spa" style="width: 150px; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #C9A84C; text-align: center; letter-spacing: 2px;">Bienvenidos</h3>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 13px; margin-top: 10px;">Ingresando al sitio web...</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('btn-flip-info').addEventListener('click', function(e) {
+            e.preventDefault();
+            // Gira la tarjeta
+            document.getElementById('my-card').classList.add('flipped');
+            
+            // Espera a que termine la animación de giro (600ms) y redirige a la página web
+            setTimeout(function() {
+                window.location.href = 'inicio.html';
+            }, 800);
+        });
+    </script>
+</body>
+</html>
